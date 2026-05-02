@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Brainpost — Drop a thought. Get a task.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<style>
+  :root{
+    --cream:#F4EFE6;
+    --cream-2:#EDE6D7;
+    --paper:#FBF8F1;
+    --ink:#0E0E0C;
+    --ink-2:#2A2825;
+    --ink-3:#5A564E;
+    --ink-4:#8C8579;
+    --line:#1f1d1a14;
+    --line-2:#1f1d1a26;
+    --accent:#E0631C;     /* electric amber */
+    --accent-soft:#F2C9A5;
+    --accent-deep:#A8400A;
+  }
+  html, body { background: var(--cream); color: var(--ink); }
+  body{ font-family:'Inter Tight', ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-feature-settings:"ss01","cv11"; }
+  .font-serif{ font-family:'Instrument Serif', ui-serif, Georgia, serif; font-weight:400; letter-spacing:-.01em; }
+  .font-mono{ font-family:'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+  .h-display{ font-weight:700; letter-spacing:-0.035em; line-height:0.96; }
+  .text-balance{ text-wrap: balance; }
+  .text-pretty{ text-wrap: pretty; }
+
+  /* grain texture overlay */
+  .grain::before{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.5; mix-blend-mode:multiply;
+    background-image: radial-gradient(rgba(0,0,0,.05) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+
+  /* nav pill */
+  .nav-pill{
+    background: rgba(251,248,241,0.78);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border:.5px solid rgba(0,0,0,.08);
+    box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 6px 24px rgba(28,22,12,.06);
+  }
+
+  /* primary button */
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+    background: var(--ink); color: var(--cream);
+    border-radius: 10px; padding: 10px 16px; font-weight:600; font-size:14px;
+    box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 1px 2px rgba(0,0,0,.2), 0 6px 16px rgba(0,0,0,.12);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn-primary:hover{ transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 2px 4px rgba(0,0,0,.25), 0 10px 22px rgba(0,0,0,.18); }
+  .btn-ghost{
+    display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+    background: rgba(255,255,255,.7); color: var(--ink);
+    border-radius: 10px; padding: 10px 16px; font-weight:500; font-size:14px;
+    border:.5px solid rgba(0,0,0,.1);
+  }
+  .btn-ghost:hover{ background: #fff; }
+
+  .btn-accent{
+    display:inline-flex; align-items:center; gap:8px; white-space:nowrap;
+    background: var(--accent); color: #fff;
+    border-radius: 10px; padding: 12px 20px; font-weight:600; font-size:15px;
+    box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 6px 18px rgba(224,99,28,.35);
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  }
+  .btn-accent:hover{ transform: translateY(-1px); filter: brightness(1.05); }
+
+  .nav-link{ white-space:nowrap; }
+  .pill-eyebrow{ white-space:nowrap; }
+
+  /* synapse animated bg */
+  .synapse{
+    position:absolute; inset:0; pointer-events:none; overflow:hidden;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  }
+  .synapse circle{ fill: var(--ink); opacity:.18 }
+  .synapse line{ stroke: var(--ink); stroke-width:.5; opacity:.08 }
+  @keyframes pulse{ 0%,100%{ opacity:.1 } 50%{ opacity:.55 } }
+  .synapse circle.bright{ fill: var(--accent); animation: pulse 2.4s ease-in-out infinite; }
+
+  /* caret */
+  @keyframes blink{ 0%,49%{opacity:1}50%,100%{opacity:0} }
+  .caret{ display:inline-block; width:.55ch; height:1em; background:currentColor; vertical-align:-0.15em; margin-left:1px; animation: blink 1s steps(1) infinite; }
+
+  /* fade in stagger */
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+  .fade-in{ animation: fadeUp .45s ease both; }
+
+  /* subtle divider */
+  .hr-soft{ height:1px; background: linear-gradient(90deg, transparent, rgba(0,0,0,.12), transparent); }
+
+  /* card */
+  .card{
+    background: var(--paper);
+    border:.5px solid rgba(0,0,0,.08);
+    border-radius: 14px;
+    box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 1px 2px rgba(0,0,0,.04), 0 12px 30px rgba(28,22,12,.06);
+  }
+
+  /* logo wall marquee */
+  @keyframes marq{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .marq-track{ animation: marq 40s linear infinite; }
+
+  details summary::-webkit-details-marker{ display:none }
+  details summary{ list-style:none }
+
+  /* hide scrollbars on demo column */
+  .no-scrollbar::-webkit-scrollbar{display:none}
+  .no-scrollbar{ scrollbar-width:none; }
+
+  /* dark mode (optional via tweaks) */
+  body.dark{
+    --cream:#0F0E0C; --cream-2:#16140F; --paper:#17150F;
+    --ink:#F4EFE6; --ink-2:#E0DCCF; --ink-3:#A39E91; --ink-4:#6B6657;
+    --line:#fff2; --line-2:#fff3;
+  }
+  body.dark .nav-pill{ background: rgba(23,21,15,.7); border-color:#fff1; }
+  body.dark .btn-primary{ background: var(--accent); color:#fff; }
+  body.dark .btn-ghost{ background:#fff1; color:var(--ink); border-color:#fff2; }
+  body.dark .grain::before{ background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="landing.jsx"></script>
+
+</body>
+</html>

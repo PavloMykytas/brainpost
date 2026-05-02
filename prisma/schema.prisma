@@ -1,0 +1,46 @@
+// Local default: SQLite (`DATABASE_URL="file:./dev.db"`).
+// For Neon: set `provider = "postgresql"`, url = env("DATABASE_URL"), and use your Neon connection string.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  /// Null when the account only uses Google OAuth (set a password in Settings to enable email/password).
+  passwordHash String?
+  /// Google `sub` from OpenID; set when the user has signed in with Google.
+  googleId     String?  @unique
+  name         String
+  displayName  String?
+  /// IANA time zone id (e.g. `America/New_York`). Validated in app against `Intl.supportedValuesOf("timeZone")`.
+  timeZone     String   @default("Europe/London")
+  createdAt    DateTime @default(now())
+  tasks        Task[]
+}
+
+model Task {
+  id                 String    @id @default(cuid())
+  userId             String
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title              String
+  tags               String
+  whenText           String
+  priority           String
+  rawThought         String?
+  dueAt              DateTime?
+  notes              String?
+  estimatedMinutes   Int?
+  done               Boolean   @default(false)
+  completedAt        DateTime?
+  createdAt          DateTime  @default(now())
+
+  @@index([userId, createdAt])
+  @@index([userId, dueAt])
+}

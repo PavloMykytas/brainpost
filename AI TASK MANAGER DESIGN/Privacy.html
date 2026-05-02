@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Privacy Policy — Brainpost</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="shared.css"/>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#F4EFE6">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#F4EFE6"/>
+    <g transform="translate(360,260)" fill="#0E0E0C">
+      <rect x="0" y="0" width="480" height="14" rx="3"/>
+      <rect x="0" y="40" width="380" height="10" rx="3" opacity=".5"/>
+      <rect x="0" y="70" width="420" height="10" rx="3" opacity=".5"/>
+      <rect x="0" y="100" width="300" height="10" rx="3" opacity=".5"/>
+    </g>
+    <g transform="translate(560,520)">
+      <line x1="0" y1="20" x2="80" y2="0" stroke="#0E0E0C" stroke-width="1" opacity=".4"/>
+      <line x1="80" y1="0" x2="40" y2="80" stroke="#0E0E0C" stroke-width="1" opacity=".4"/>
+      <line x1="0" y1="20" x2="40" y2="80" stroke="#0E0E0C" stroke-width="1" opacity=".4"/>
+      <circle cx="0"  cy="20" r="6" fill="#0E0E0C"/>
+      <circle cx="80" cy="0"  r="6" fill="#E0631C"/>
+      <circle cx="40" cy="80" r="6" fill="#0E0E0C"/>
+    </g>
+  </svg>
+</template>
+<div id="root"></div>
+<script>
+  window.LEGAL_DOC = {
+    eyebrow: "Legal",
+    title: "Privacy Policy",
+    updated: "May 2, 2026",
+    intro: "We try to collect as little about you as possible while still running a useful product. This policy explains what we collect, why, and your rights over it.",
+    sections: [
+      { h: "What we collect",
+        p: ["We collect the minimum needed to provide the service:"],
+        list: [
+          "Account data: name, email, password (hashed), profile photo",
+          "Content: the thoughts you post and the tasks Brainpost generates from them",
+          "Billing: handled by Stripe — we store the last 4 digits of your card and a token, never the full number",
+          "Usage telemetry: page views, feature interactions, error reports — never the content of your posts"
+        ]},
+      { h: "How we use it",
+        p: ["We use your data to:"],
+        list: [
+          "Run the service — sync tasks, send notifications you've asked for",
+          "Improve the product — aggregated, anonymized usage only",
+          "Respond when you contact support",
+          "Comply with our legal obligations"
+        ]},
+      { h: "What we don't do",
+        p: ["We don't sell your data. We don't train AI models on your content. We don't share your posts or tasks with anyone outside the strictly necessary subprocessors below."]},
+      { h: "Subprocessors",
+        p: ["A small set of vendors process data on our behalf, under contract:"],
+        list: [
+          "AWS (us-east-1) — hosting and storage",
+          "Stripe — payments",
+          "Postmark — transactional email",
+          "OpenAI — structuring your posts into tasks (zero-retention API; content is not stored or used for training)"
+        ]},
+      { h: "Your rights",
+        p: ["You can:"],
+        list: [
+          "Access and export everything we have on you",
+          "Correct or delete your data at any time from Settings",
+          "Object to processing or restrict it (contact us)",
+          "Lodge a complaint with your local data protection authority"
+        ]},
+      { h: "Retention",
+        p: ["We keep your data while your account is active. When you delete your account, we delete your content within 30 days and our backups within 90 days. We may keep anonymized billing records for as long as tax law requires."]},
+      { h: "Cookies",
+        p: ["We use a single first-party cookie to keep you signed in, and one analytics cookie if you opt in. No third-party advertising cookies. No cross-site trackers."]},
+      { h: "Children",
+        p: ["Brainpost isn't designed for children under 16. We don't knowingly collect data from them. If you believe we have, email privacy@brainpost.app and we'll delete it."]},
+      { h: "Changes",
+        p: ["If we change this policy in any meaningful way, we'll email you 30 days before it takes effect."]},
+      { h: "Contact",
+        p: ["Email privacy@brainpost.app or write to: Brainpost, Inc., 548 Market St #44321, San Francisco, CA 94104."]},
+    ]
+  };
+</script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel" src="legal.jsx"></script>
+</body>
+</html>

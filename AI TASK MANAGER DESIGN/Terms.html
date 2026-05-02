@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Terms of Use — Brainpost</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="shared.css"/>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  window.LEGAL_DOC = {
+    eyebrow: "Legal",
+    title: "Terms of Use",
+    updated: "May 2, 2026",
+    intro: "These terms govern your use of Brainpost. They apply when you create an account, post a thought, or use any part of the service. If you don't agree to them, please don't use Brainpost.",
+    sections: [
+      { h: "Your account",
+        p: ["You need an account to use most of Brainpost. You're responsible for keeping your credentials safe and for everything that happens under your account.","You must be at least 16 years old, or the minimum age for digital consent in your country."]},
+      { h: "Acceptable use",
+        p: ["Use Brainpost in good faith. The following are not allowed:"],
+        list: [
+          "Using Brainpost to break the law or hurt other people",
+          "Trying to access other users' data or our systems",
+          "Reselling, scraping, or automating Brainpost without written permission",
+          "Uploading malware or content that infringes someone else's rights"
+        ]},
+      { h: "Your content",
+        p: ["Anything you post into Brainpost — thoughts, tasks, attachments — stays yours. You give us a limited license to store and process it solely so we can run the service for you. We don't train models on your content. Ever."]},
+      { h: "Subscription and billing",
+        p: ["Paid plans renew automatically until you cancel. You can cancel any time from Settings → Billing; your access continues until the end of the billing period.","We may change pricing on future renewals; we'll give you at least 30 days' notice by email before any change applies to you."]},
+      { h: "Beta features",
+        p: ["From time to time we ship features marked Beta. They may change, break, or go away without notice. Don't rely on a beta feature for anything critical."]},
+      { h: "Termination",
+        p: ["You can delete your account any time from Settings. We may suspend or terminate accounts that violate these terms or expose us or other users to risk. We'll give you a chance to export your data before we delete anything we don't have to delete immediately."]},
+      { h: "No warranty, limitation of liability",
+        p: ["Brainpost is provided \"as is\" without warranties of any kind. To the fullest extent allowed by law, our total liability for any claim related to the service is limited to what you paid us in the 12 months before the claim arose."]},
+      { h: "Changes to these terms",
+        p: ["We may update these terms occasionally. If a change is material we'll email you and post a notice in the app. Continued use after the effective date means you accept the update."]},
+      { h: "Contact",
+        p: ["These terms are governed by the laws of the State of Delaware, USA. For questions or notices, email legal@brainpost.app."]},
+    ]
+  };
+</script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel" src="legal.jsx"></script>
+</body>
+</html>

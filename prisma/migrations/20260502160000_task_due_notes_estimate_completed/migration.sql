@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "Task" ADD COLUMN "dueAt" DATETIME;
+ALTER TABLE "Task" ADD COLUMN "notes" TEXT;
+ALTER TABLE "Task" ADD COLUMN "estimatedMinutes" INTEGER;
+ALTER TABLE "Task" ADD COLUMN "completedAt" DATETIME;
